@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>All SMS Logs</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f0f2f5;
+      padding: 30px;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+    }
+
+    h1 {
+      color: #222;
+      text-align: center;
+      margin-bottom: 50px;
+      font-weight: 800;
+      font-size: 4rem; /* aur bada heading */
+      letter-spacing: 2px;
+      user-select: none;
+    }
+
+    .sms-container {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .sms-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow:
+        0 1px 4px rgba(0,0,0,0.15),
+        0 10px 20px rgba(0,0,0,0.1);
+      padding: 36px 40px;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      cursor: default;
+      user-select: text;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .sms-card:hover {
+      box-shadow:
+        0 6px 28px rgba(0,0,0,0.35);
+      transform: translateY(-10px) scale(1.04);
+      background: #fefefe;
+    }
+
+    .sms-header {
+      font-weight: 800;
+      color: #1e40af;
+      margin-bottom: 18px;
+      font-size: 2.5rem; /* bada header */
+    }
+
+    .sms-body {
+      font-size: 1.8rem; /* bada aur readable */
+      line-height: 1.8;
+      color: #333;
+      margin-bottom: 22px;
+      white-space: pre-wrap;
+      letter-spacing: 0.4px;
+    }
+
+    .sms-footer {
+      font-size: 1.4rem;
+      color: #666;
+      font-style: italic;
+      text-align: right;
+      user-select: none;
+      letter-spacing: 0.3px;
+    }
+
+    p.no-sms {
+      text-align: center;
+      font-size: 2rem;
+      color: #555;
+      font-style: italic;
+      margin-top: 70px;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>SMS Notifications</h1>
+
+    <% if (smsList.length === 0) { %>
+      <p class="no-sms">No SMS found.</p>
+    <% } else { %>
+      <div class="sms-container">
+        <% smsList.forEach(sms => { %>
+          <div class="sms-card" tabindex="0">
+            <div class="sms-header">
+              From: <%= sms.sender || sms.senderNumber || 'Unknown' %> → To: <%= sms.receiverNumber || 'N/A' %>
+            </div>
+            <div class="sms-body">
+              <%= sms.body || 'No Content' %>
+            </div>
+            <div class="sms-footer">
+              <%= new Date(sms.timestamp).toLocaleString() %>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</body>
+</html>

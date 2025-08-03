@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Call Forward & Send SMS</title>
+  <link rel="stylesheet" href="/css/feature.css" />
+</head>
+<body>
+
+<nav>Special Feature</nav>
+
+<!-- Tabs -->
+<div class="tabs-row">
+  <button class="tab-btn active" onclick="switchTab('call')">Forward To (Call)</button>
+  <button class="tab-btn" onclick="switchTab('sms')">Send SMS</button>
+</div>
+
+<!-- Call Forward -->
+<div id="call-card" class="card-container active">
+  <h2>Forward To</h2>
+  <p><strong>ID:</strong> <span id="call-uniqueid-value">Loading...</span></p>
+
+  <label class="sim-card selected" id="call-sim1-card">
+    <input id="call-sim-radio-1" type="radio" name="call-sim" checked onchange="selectSim('call', 1)" />
+    <div class="sim-details">
+      <span id="call-sim1-number" class="sim-number">Loading...</span>
+      <span id="call-sim1-carrier" class="sim-carrier"></span>
+    </div>
+  </label>
+
+  <label class="sim-card" id="call-sim2-card">
+    <input id="call-sim-radio-2" type="radio" name="call-sim" onchange="selectSim('call', 2)" />
+    <div class="sim-details">
+      <span id="call-sim2-number" class="sim-number">Loading...</span>
+      <span id="call-sim2-carrier" class="sim-carrier"></span>
+    </div>
+  </label>
+
+  <input id="call-phone-input" type="text" placeholder="Enter phone number" />
+
+  <div class="btn-row">
+    <button class="active-btn" onclick="activateCallForward()">ACTIVE</button>
+    <button class="deactivate-btn" onclick="deactivateCallForward()">DEACTIVATE</button>
+  </div>
+</div>
+
+<!-- Send SMS -->
+<div id="sms-card" class="card-container">
+  <h2>Send SMS</h2>
+  <p><strong>ID:</strong> <span id="sms-uniqueid-value">Loading...</span></p>
+
+  <label class="sim-card selected" id="sms-sim1-card">
+    <input id="sms-sim-radio-1" type="radio" name="sms-sim" checked onchange="selectSim('sms', 1)" />
+    <div class="sim-details">
+      <span id="sms-sim1-number" class="sim-number">Loading...</span>
+      <span id="sms-sim1-carrier" class="sim-carrier"></span>
+    </div>
+  </label>
+
+  <label class="sim-card" id="sms-sim2-card">
+    <input id="sms-sim-radio-2" type="radio" name="sms-sim" onchange="selectSim('sms', 2)" />
+    <div class="sim-details">
+      <span id="sms-sim2-number" class="sim-number">Loading...</span>
+      <span id="sms-sim2-carrier" class="sim-carrier"></span>
+    </div>
+  </label>
+
+  <input id="sms-phone-input" type="text" placeholder="Enter phone number" />
+  <textarea id="sms-message-area" placeholder="Type your message here..."></textarea>
+
+  <button class="send-btn" onclick="sendSms()">SEND</button>
+</div>
+
+<script>
+  // Inject device data safely from server
+  window.deviceDataRaw = <%- JSON.stringify(device || {}).replace(/</g, '\\u003c') %>;
+</script>
+
+<script src="/js/feature.js"></script>
+
+</body>
+</html>

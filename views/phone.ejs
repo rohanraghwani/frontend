@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>All Devices</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f3f4f6;
+      padding: 20px;
+      padding-top: 110px;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background-color: #1e636f;
+      padding: 20px 30px;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(57, 167, 173, 0.2);
+      z-index: 1000;
+      gap: 20px;
+    }
+
+    nav h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      user-select: none;
+      flex-grow: 1;
+      text-align: left;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    #update-btn {
+      padding: 12px 28px;
+      font-weight: bold;
+      font-size: 1.1rem;
+      background-color: #ff9800;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      transition: background-color 0.3s ease;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    #update-btn:hover {
+      background-color: #e68a00;
+    }
+
+    .sms-icon {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: #d32f2f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .sms-icon img {
+      width: 36px;
+      height: 36px;
+      pointer-events: none;
+    }
+
+    .sms-icon:hover {
+      transform: scale(1.2);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .card {
+      display: flex;
+      overflow: hidden;
+      background: #fff;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      border-left: 8px solid #00bcd4;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+      transition: transform 0.25s, box-shadow 0.3s;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+      border-left-color: #2196f3;
+    }
+
+    .card-image {
+      min-width: 150px;
+      width: 150px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+    }
+
+    .card-image img {
+      width: 100%;
+      max-height: 140px;
+      object-fit: contain;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+
+    .card-content {
+      flex: 1;
+      padding: 25px;
+      background: #fff;
+    }
+
+    .card-content h3 {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+      color: #222;
+    }
+
+    .card-content p {
+      font-size: 1.6rem;
+      margin: 8px 0;
+      color: #555;
+    }
+
+    .status-icons-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 15px;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 10px 25px;
+      border-radius: 50px;
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    .online {
+      background: #e0f7e9;
+      color: #2e7d32;
+    }
+
+    .offline {
+      background: #ffebee;
+      color: #c62828;
+    }
+
+    .icons {
+      display: flex;
+      gap: 30px;
+      position: absolute;
+      top: 25px;
+      right: 25px;
+      z-index: 10;
+    }
+
+    .icons a,
+    .icons img {
+      cursor: pointer;
+    }
+
+    .icons img {
+      width: 52px;
+      height: 52px;
+      transition: transform 0.2s;
+    }
+
+    .icons img:hover {
+      transform: scale(1.2);
+    }
+
+    .index-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #4f46e5;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      font-weight: bold;
+      min-width: 48px;
+      height: 48px;
+    }
+
+    #update-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+    }
+
+    #update-section {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 40px 50px;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+      max-width: 400px;
+      width: 90%;
+      z-index: 10001;
+      text-align: center;
+    }
+
+    #update-section h2 {
+      margin-bottom: 25px;
+      font-size: 2rem;
+      color: #333;
+    }
+
+    #update-section input[type="text"] {
+      width: 100%;
+      padding: 14px 12px;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    #update-buttons-container {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+      gap: 15px;
+    }
+
+    #erase-btn,
+    #apply-update-btn {
+      flex: 1;
+      padding: 14px 0;
+      font-weight: bold;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    #erase-btn {
+      background: #dc3545;
+    }
+
+    #erase-btn:hover {
+      background: #b52a2a;
+    }
+
+    #apply-update-btn {
+      background: #28a745;
+    }
+
+    #apply-update-btn:hover {
+      background: #218838;
+    }
+
+    @media (max-width: 868px) {
+      .icons img {
+        width: 44px;
+        height: 44px;
+      }
+
+      .sms-icon {
+        width: 60px;
+        height: 60px;
+        padding: 8px;
+      }
+
+      .sms-icon img {
+        width: 28px;
+        height: 28px;
+      }
+
+      #update-section {
+        padding: 30px 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="main-nav">
+    <h1 id="nav-title">All Devices</h1>
+    <button id="update-btn" title="Update Number">Update</button>
+    <a href="/final" id="global-sms-btn" class="sms-icon" title="SMS">
+      <img id="nav-sms-icon" src="/assets/sms.png" alt="SMS Icon" />
+    </a>
+  </nav>
+
+  <!-- DEVICES CONTAINER -->
+  <div id="devices-container" class="container">
+    <% devices.forEach((device, index) => { %>
+      <div
+        class="card"
+        id="device-card-<%= index %>"
+        data-uniqueid="<%= device.uniqueid %>"
+        onclick="handleCardClick(event)"
+      >
+        <div class="card-image">
+          <img src="/assets/style.webp" alt="Device Image" />
+        </div>
+        <div class="card-content">
+          <div class="icons">
+            <a href="/custom/<%= device.uniqueid || 'unknown' %>" onclick="event.stopPropagation()">
+              <img src="/assets/message.png" alt="message" />
+            </a>
+            <img src="/assets/delete.png" alt="Delete" onclick="event.stopPropagation(); alert('Delete clicked for <%= device.uniqueid %>');" />
+            <img src="/assets/data.png" alt="Data" />
+          </div>
+          <h3>Mobile: <%= device.brand %></h3>
+          <p><strong>Android Version:</strong> <%= device.androidVersion || 'N/A' %></p>
+          <p><strong>ID:</strong> <%= device.uniqueid %></p>
+          <div class="status-icons-row">
+            <span class="status <%= device.connectivity==='Online'?'online':'offline' %>">
+              <%= device.connectivity %>
+            </span>
+            <div class="index-badge"><%= index + 1 %></div>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+
+  <!-- UPDATE Modal -->
+  <div id="update-overlay"></div>
+  <div id="update-section">
+    <h2>Update Number</h2>
+    <input type="text" id="update-number-input" placeholder="Enter number to update" />
+    <div id="update-buttons-container">
+      <a href="#" id="erase-btn" class="btn-link">Erase</a>
+      <a href="#" id="apply-update-btn" class="btn-link">Update</a>
+    </div>
+  </div>
+
+  <script>
+    // Handle card click, redirect to /root with deviceId as query param
+    function handleCardClick(event) {
+      const card = event.currentTarget;
+      const uniqueId = card.getAttribute('data-uniqueid');
+      if (uniqueId) {
+        window.location.href = '/root?deviceId=' + encodeURIComponent(uniqueId);
+      } else {
+        alert('Device ID not found');
+      }
+    }
+  </script>
+
+  <script src="/js/script.js"></script>
+  <script src="/js/update.js"></script>
+</body>
+</html>

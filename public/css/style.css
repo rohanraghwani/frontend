@@ -1,0 +1,249 @@
+/* --- Reset & Base --- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f3f4f6;
+  padding: 20px; padding-top: 150px;
+}
+
+/* --- Navbar --- */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  background-color: #1e636f; padding: 55px 25px;
+  color: white; text-align: center; font-size: 1.2rem;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 6px rgba(57,167,173,0.2); z-index: 1000;
+}
+nav h1 { flex-grow: 1; font-size: 2.5rem; }
+.sms-icon {
+  position: absolute; right: 75px; top: 50%;
+  transform: translateY(-50%);
+  width: 82px; height: 82px; border-radius: 50%;
+  background: #d32f2f; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  transition: transform .2s, box-shadow .2s;
+}
+.sms-icon img { width: 36px; height: 36px; }
+.sms-icon:hover { transform: translateY(-50%) scale(1.2); }
+
+/* --- Container & Cards --- */
+.container {
+  max-width: 1000px; margin: 0 auto;
+  background: white; padding: 20px; border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+}
+.card {
+  display: flex; overflow: hidden; cursor: pointer;
+  background: #fff; border-radius: 12px; margin-bottom: 30px;
+  border-left: 8px solid #00bcd4;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+  transition: transform .25s, box-shadow .3s;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+  border-left-color: #2196f3;
+}
+.card-image {
+  min-width: 150px; width:150px; padding:10px;
+  display:flex; align-items:center; justify-content:center;
+  background:#fff;
+}
+.card-image img {
+  width:100%; max-height:140px; object-fit:contain;
+  border:1px solid #ddd; border-radius:8px;
+}
+.card-content {
+  flex:1; padding:25px; position:relative; background:#fff;
+}
+.top-right-icons {
+  position:absolute; top:15px; right:20px; display:flex; gap:15px;
+}
+.call-icon, .send-sms {
+  width:80px; height:80px; cursor:pointer;
+  transition: transform .2s;
+}
+.call-icon:hover, .send-sms:hover { transform: scale(1.2); }
+
+.card-content h3 {
+  font-size:2.2rem; margin-bottom:12px; color:#222;
+}
+.card-content p {
+  font-size:1.6rem; margin:8px 0; color:#555;
+}
+.status-icons-row {
+  display:flex; justify-content:space-between;
+  align-items:center; margin-top:15px;
+}
+.status {
+  display:inline-block; padding:10px 25px;
+  border-radius:50px; font-size:1.6rem; font-weight:700;
+}
+.online { background:#e0f7e9; color:#2e7d32; }
+.offline { background:#ffebee; color:#c62828; }
+.icons { display:flex; gap:50px; }
+.icons img {
+  width:52px; height:52px; cursor:pointer;
+  transition: transform .2s;
+}
+.icons img:hover { transform:scale(1.2); }
+.index-badge {
+  display:flex; align-items:center; justify-content:center;
+  background:#4f46e5; color:#fff;
+  padding:10px 14px; border-radius:50%;
+  font-size:1.3rem; font-weight:bold;
+  min-width:48px; height:48px;
+}
+
+/* --- Modals --- */
+.modal-backdrop {
+  position: fixed; top:0; left:0; right:0; bottom:0;
+  background: rgba(0,0,0,0.6);
+  display: none; align-items: center; justify-content: center;
+  z-index: 9999;
+}
+.modal-box {
+  background:#fff; padding:50px 60px; border-radius:12px;
+  max-width:700px; width:95%; min-height:500px;
+  position:relative; border:2px solid #004d4d;
+  text-align:center; box-shadow:0 6px 12px rgba(0,0,0,0.2);
+}
+.modal-box h2 {
+  margin-bottom:30px; color:#333; font-size:2.2rem;
+}
+
+/* --- SIM Option: same style for SMS & Call modals --- */
+.sim-option {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* gap between radio and number */
+  background: #f9f9f9;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 15px 25px;
+  margin-bottom: 20px;
+  font-weight: bold;
+  font-size: 1.3rem;
+  color: #333;
+}
+
+.sim-left {
+  display: flex;
+  align-items: center;
+}
+
+.sim-left input[type="radio"] {
+  margin: 0;
+  accent-color: red;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.sim-right {
+  user-select: none;
+  cursor: default;
+}
+
+/* --- Inputs in modal --- */
+.modal-box input[type="text"],
+.modal-box textarea {
+  width: 100%;
+  padding: 16px;
+  margin: 15px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.modal-box textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+/* --- Send button --- */
+.send-btn {
+  background: #007bff;
+  color: #fff;
+  padding: 16px 0;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  width: 100%;
+  font-size: 1.2rem;
+  margin-top: 15px;
+}
+.send-btn:hover {
+  background: #0069d9;
+}
+
+/* --- Close button --- */
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: #d32f2f;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* --- ACTIVE/DEACTIVATE buttons --- */
+.action-buttons {
+  display: flex;
+  gap: 25px;
+  margin-top: 30px;
+}
+.active-btn,
+.deactivate-btn {
+  flex: 1;
+  padding: 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+.active-btn {
+  background: #28a745;
+  color: #fff;
+}
+.active-btn:hover {
+  background: #218838;
+}
+.deactivate-btn {
+  background: #dc3545;
+  color: #fff;
+}
+.deactivate-btn:hover {
+  background: #c82333;
+}
+
+@media (max-width: 868px) {
+  .call-icon,
+  .send-sms {
+    width: 60px;
+    height: 60px;
+  }
+  .icons img {
+    width: 44px;
+    height: 44px;
+  }
+  .sms-icon {
+    width: 60px;
+    height: 60px;
+    padding: 8px;
+    right: 15px;
+  }
+  .sms-icon img {
+    width: 28px;
+    height: 28px;
+  }
+  .modal-box {
+    padding: 40px 30px;
+    width: 90%;
+  }
+}
